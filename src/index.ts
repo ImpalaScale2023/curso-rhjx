@@ -1,2 +1,3 @@
 
-import { of, from } from 'rxjs'; 
+import { scan, interval, reduce, take, tap, from, map } from 'rxjs';
+
