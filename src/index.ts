@@ -1,25 +1,19 @@
+import { catchError, map, Observable, of, retry, single } from 'rxjs';
 import { ajax } from 'rxjs/ajax';
-import {  catchError, forkJoin, of } from 'rxjs';
 
-const GITHUB_API_URL='https://api.github.com/users';
-const GITHUB_USER='ImpalaScale2023';
+/*
+Subject vs BehaivourSubject*/
 
+const peticionHttpLogin = ()=>{
+     return ajax.get('https://rickandmortyapi.com/api/character@').pipe(
+            retry(3) , //intenta volver a concetarse 3 veces+
+            map(even => even.response['results'] ),
+             catchError(err=> of(err))
+     )
+ }
+ const getData$ = peticionHttpLogin();
 
-forkJoin({
-    usuario: ajax.getJSON(
-        `${ GITHUB_API_URL}/${GITHUB_USER}`
-    ),
-    repos: ajax.getJSON(
-        `${ GITHUB_API_URL}/${GITHUB_USER}/repos123`
-    ).pipe(
-        catchError(err=> of(err))
-    )
-    ,
-    gists: ajax.getJSON(
-        `${ GITHUB_API_URL}/${GITHUB_USER}/gists`
-    ),
-}).pipe(
-    catchError(err=> of(err))
-)
-.subscribe(console.log)
+ getData$.subscribe({
+    error: err=>console.error(err)}
+) 
  
